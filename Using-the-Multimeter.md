@@ -1,6 +1,6 @@
 # Using the Multimeter
 
-The built-in multimeter is a two-probe diagnostic tool for answering questions about one point, two points, or a passive path in a circuit. It is available in the full workbench and interactive article embeds. The meter and its probes do not alter the circuit and are not saved in the `.chiphippo` project.
+The built-in multimeter is a two-probe diagnostic tool for answering questions about one point, two points, or a passive path in a circuit. It is available in the full workbench and interactive article embeds. The meter and its probes do not alter the circuit. They are not part of the circuit document, but a project can carry a starting setup for the meter (see below), so a published circuit can open with the meter already connected.
 
 ## Opening and positioning the meter
 
@@ -15,6 +15,16 @@ To place a probe:
 Select a probe button again whenever you want to move it. Press `Escape` or `M` to cancel probe placement.
 
 The reading is always interpreted from red to black. Reversing the probes reverses the sign of voltage and current readings, just as it does on a physical meter.
+
+## Opening with the meter ready
+
+A lesson file or a project's desktop can carry a starting setup for the meter: whether it is open, its mode (`voltage`, `resistance`, `continuity`, `current`, `capacitance`, `inductance`), and the two points the probes sit on.
+
+- **Lessons:** add a `multimeter` block beside `oscilloscope` in the lesson file, with `red` and `black` set to desk addresses such as `bb2.e12` or `psu1.+`.
+- **Projects:** a desktop in the `.chiphippo` file may carry `"instruments": { "multimeter": { ... }, "oscilloscope": { ... } }`. The block is optional, and files without it load as before.
+- **Specs:** a spec can say `"instruments": { "multimeter": { "mode": "voltage", "red": "R1.1", "black": "R4.2" } }`, naming probes by part and pin. The build tool turns those into hole addresses and refuses a probe that points at nothing.
+
+Published circuits (an article's embed, and the page its "Open full workbench" link opens) run on the Spice Lite engine, so the meter reads solved voltages and currents. Move the probes any time; the setup is only where the meter starts.
 
 ## DC voltage
 
